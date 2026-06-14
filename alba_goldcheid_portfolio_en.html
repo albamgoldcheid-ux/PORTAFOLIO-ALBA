@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alba Goldcheid — Virtual Assistant & Administrative Support</title>
+<style>
+  :root {
+    --navy: #0e1e33;
+    --navy-light: #16294a;
+    --cream: #f3efe6;
+    --gold: #d4af37;
+    --gold-soft: #e8c873;
+    --text-dark: #1a2538;
+    --text-muted: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background: var(--cream);
+  }
+
+  h1, h2, h3 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+  }
+
+  .sans { font-family: Arial, Helvetica, sans-serif; }
+
+  /* ───────── NAV ───────── */
+  nav {
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+  nav .logo {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  nav .logo span { color: var(--gold); }
+  nav .links {
+    display: flex;
+    gap: 28px;
+  }
+  nav .links a {
+    color: #c8cdd6;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav .links a:hover { color: var(--gold); }
+  nav .links a.active { color: var(--gold); }
+
+  @media (max-width: 700px) {
+    nav .links { display: none; }
+  }
+
+  /* ───────── HERO ───────── */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    min-height: 640px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    width: 45%;
+    padding: 60px 5% 60px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: Arial, sans-serif;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+  .hero-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    margin-bottom: 24px;
+  }
+  .hero-name {
+    font-family: Arial, sans-serif;
+    letter-spacing: 6px;
+    font-size: 13px;
+    color: #c8cdd6;
+    margin-bottom: 4px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-rule {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 24px;
+  }
+  .hero-role {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #aab2c2;
+    margin-bottom: 24px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .hero-tags span {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid var(--gold);
+    color: var(--gold-soft);
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    border-top: 1px solid #2a3c5c;
+    padding-top: 24px;
+  }
+  .hero-stats .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hero-stats .stat-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #aab2c2;
+    margin-top: 4px;
+  }
+  .hero-right {
+    width: 55%;
+    position: relative;
+    background: linear-gradient(135deg, #1d3158, #0e1e33);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-right .placeholder-icon {
+    font-size: 120px;
+    opacity: 0.15;
+  }
+  .hero-right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--navy) 0%, rgba(14,30,51,0.15) 35%, transparent 70%);
+  }
+
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; min-height: auto; }
+    .hero-left, .hero-right { width: 100%; }
+    .hero-right { height: 280px; }
+    .hero h1 { font-size: 36px; }
+  }
+
+  /* ───────── SECTION GENERIC ───────── */
+  section {
+    padding: 80px 6%;
+  }
+  .section-dark {
+    background: var(--navy);
+    color: #fff;
+  }
+  .section-cream { background: var(--cream); }
+  .section-white { background: #fff; }
+
+  .eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .section-title {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 48px;
+    max-width: 600px;
+  }
+  .section-dark .section-title { color: #fff; }
+
+  /* ───────── ABOUT ───────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 50px;
+    align-items: flex-start;
+    margin-bottom: 56px;
+  }
+  .about-card {
+    text-align: center;
+  }
+  .about-card .photo-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    margin: 0 auto 16px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--gold-soft);
+  }
+  .about-card .name {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .about-card .role {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--gold-soft);
+    background: var(--navy);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+  .about-text p {
+    margin-bottom: 18px;
+    font-size: 16px;
+    color: var(--text-dark);
+  }
+  .about-quote {
+    background: var(--navy);
+    color: var(--gold-soft);
+    font-style: italic;
+    font-size: 19px;
+    padding: 28px 36px;
+    border-radius: 6px;
+    margin-bottom: 32px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 64px;
+  }
+  .pill {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    background: #e6dfd0;
+    color: var(--text-dark);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .stat-card {
+    background: var(--navy);
+    color: #fff;
+    padding: 24px;
+    border-radius: 6px;
+  }
+  .stat-card .label {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .stat-card .big {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stat-card .desc {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #aab2c2;
+  }
+  .flag-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+  }
+  .flag-row .lang { font-weight: 700; }
+  .flag-row .lvl { color: #aab2c2; font-size: 12px; margin-left: 4px; }
+
+  @media (max-width: 800px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-card .photo-circle { margin: 0 auto 16px; }
+    .stat-cards { grid-template-columns: 1fr; }
+  }
+
+  /* ───────── SERVICES ───────── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+  .service-card {
+    background: #e9e3d6;
+    padding: 32px;
+    border-radius: 8px;
+  }
+  .service-card .icon { font-size: 28px; margin-bottom: 16px; }
+  .service-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  @media (max-width: 800px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  .commitment-bar {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 36px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .commitment-bar .quote {
+    font-style: italic;
+    font-size: 18px;
+    max-width: 460px;
+  }
+  .commitment-bar .eyebrow { margin-bottom: 14px; }
+  .commitment-nums {
+    display: flex;
+    gap: 40px;
+  }
+  .commitment-nums .num {
+    font-size: 32px;
+    color: var(--gold);
+    font-weight: 700;
+    text-align: center;
+  }
+  .commitment-nums .lab {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #aab2c2;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .tools-label {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tool-pill {
+    background: var(--navy);
+    color: var(--gold-soft);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 20px;
+  }
+
+  /* ───────── PROJECTS ───────── */
+  .project-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .project-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .project-body { flex: 1; }
+  .project-body h3 { font-size: 18px; margin-bottom: 6px; }
+  .project-body p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 12px; }
+  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .project-tags span {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--gold);
+    color: #b8860b;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .project-metric {
+    background: #e9e3d6;
+    border-radius: 6px;
+    text-align: center;
+    padding: 18px 26px;
+    flex-shrink: 0;
+    min-width: 110px;
+  }
+  .project-metric .m-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #b8860b;
+  }
+  .project-metric .m-lab {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  @media (max-width: 700px) {
+    .project-card { flex-direction: column; align-items: flex-start; }
+  }
+
+  .methodology-bar {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 32px 40px;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .methodology-bar .flow {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #c8cdd6;
+  }
+  .methodology-bar .flow b { color: #fff; }
+  .methodology-bar .big-num {
+    font-size: 34px;
+    color: var(--gold);
+    font-weight: 700;
+    text-align: center;
+  }
+  .methodology-bar .big-lab {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #aab2c2;
+    text-align: center;
+  }
+
+  /* ───────── EXPERIENCE & CONTACT ───────── */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  @media (max-width: 850px) {
+    .exp-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .timeline-item {
+    margin-bottom: 28px;
+    padding-left: 22px;
+    border-left: 2px solid #2a3c5c;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .timeline-item h3 { font-size: 17px; color: #fff; margin-bottom: 2px; }
+  .timeline-item .org { color: var(--gold-soft); font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; }
+  .timeline-item .when { color: #8b94a8; font-family: Arial, sans-serif; font-size: 12px; margin-bottom: 8px; }
+  .timeline-item p { color: #c8cdd6; font-size: 14.5px; }
+
+  .lang-cards {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .lang-card {
+    background: #1d3158;
+    border-radius: 6px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+  }
+  .lang-card .flag { font-size: 22px; }
+  .lang-card .lang-name { font-weight: 700; font-size: 15px; }
+  .lang-card .lang-level { font-family: Arial, sans-serif; font-size: 12px; color: #aab2c2; }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1d3158;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-item .clabel {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8b94a8;
+    margin-bottom: 4px;
+  }
+  .contact-item .cval {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .cta-box {
+    background: var(--gold-soft);
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-top: 30px;
+  }
+  .cta-box h3 { font-size: 20px; margin-bottom: 8px; }
+  .cta-box p { font-size: 14px; margin-bottom: 18px; }
+  .cta-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-buttons a {
+    background: var(--navy);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+  }
+
+  .bottom-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .bottom-stat {
+    background: #1d3158;
+    border-radius: 6px;
+    padding: 22px;
+    text-align: center;
+  }
+  .bottom-stat .num { font-size: 28px; color: var(--gold); font-weight: 700; }
+  .bottom-stat .lab { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 1.5px; color: #aab2c2; margin-top: 4px; }
+  .bottom-stat.quote-stat {
+    text-align: left;
+    font-style: italic;
+    color: var(--gold-soft);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+  }
+  @media (max-width: 800px) {
+    .bottom-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ───────── FOOTER ───────── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid #2a3c5c;
+    color: #8b94a8;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    padding: 24px 6%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer a { color: var(--gold-soft); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Alba <span>Goldcheid</span></div>
+  <div class="links">
+    <a href="#about" class="active">About Me</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience & Contact</a>
+  </div>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">— PROFESSIONAL PORTFOLIO</div>
+    <div class="hero-photo" style="display:flex;align-items:center;justify-content:center;font-size:40px;background:#1d3158;color:var(--gold-soft);">AG</div>
+    <div class="hero-name">A L B A</div>
+    <h1>Gold<br><em>cheid</em></h1>
+    <div class="hero-rule"></div>
+    <div class="hero-role">Virtual Assistant & Administrative Support</div>
+    <div class="hero-sub">Sales · Customer Service · Remote Management<br>Caracas, Venezuela · Spanish & English</div>
+    <div class="hero-tags">
+      <span>EXCEL</span>
+      <span>WORD</span>
+      <span>CRM</span>
+      <span>CANVA</span>
+      <span>WHATSAPP BIZ</span>
+      <span>INSTAGRAM</span>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">+20</div>
+        <div class="stat-label">YEARS EXP.</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">REMOTE</div>
+      </div>
+      <div>
+        <div class="stat-num">B2B</div>
+        <div class="stat-label">AND B2C</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="placeholder-icon">✦</div>
+  </div>
+</header>
+
+<!-- ───────── ABOUT ───────── -->
+<section class="section-cream" id="about">
+  <div class="eyebrow">ABOUT ME</div>
+  <h2 class="section-title">Professional with purpose,<br>results with order.</h2>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="photo-circle">AG</div>
+      <div class="name">ALBA GOLDCHEID</div>
+      <div class="role">Virtual Assistant</div>
+    </div>
+    <div class="about-text">
+      <p>I'm Alba Goldcheid, a Venezuelan professional with over 20 years of experience in sales, customer service, and administrative support. I specialize in providing remote support to businesses and entrepreneurs who need order, follow-through, and concrete results.</p>
+      <p>My approach combines rigorous organization, effective communication, and command of digital tools — so each client can focus on what really matters: growing their business.</p>
+    </div>
+  </div>
+
+  <div class="about-quote">"Organization, follow-through, and results from day one."</div>
+
+  <div class="pill-row">
+    <span class="pill">📋 Organized</span>
+    <span class="pill">⚡ Proactive</span>
+    <span class="pill">🎯 Results-driven</span>
+    <span class="pill">💬 Communicative</span>
+    <span class="pill">🌐 100% Remote</span>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat-card">
+      <div class="label">EXPERIENCE</div>
+      <div class="big">+20</div>
+      <div class="desc">years in sales and administration</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">WORK MODE</div>
+      <div class="big">100%</div>
+      <div class="desc">remote work, B2B and B2C</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">LANGUAGES</div>
+      <div class="flag-row" style="margin-top:14px;"><span>🇪🇸</span><span class="lang">Spanish</span><span class="lvl">Native</span></div>
+      <div class="flag-row"><span>🇺🇸</span><span class="lang">English</span><span class="lvl">Intermediate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── SERVICES ───────── -->
+<section class="section-white" id="services">
+  <div class="eyebrow">MY SERVICES</div>
+  <h2 class="section-title">What can I do<br>for your business?</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">📅</div>
+      <h3>Administrative Management</h3>
+      <p>Organization of agenda, emails, and calendar. Writing of reports, summaries, and professional documents ready to use from day one.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📊</div>
+      <h3>Databases & CRM</h3>
+      <p>Organization of directories, client follow-up, and control tools in Excel and Google Sheets with automatic calculations.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📱</div>
+      <h3>Social Media & Online Stores</h3>
+      <p>Instagram management, content calendars, WhatsApp customer support, order tracking, and relaunch strategy.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">✍️</div>
+      <h3>Writing & Communication</h3>
+      <p>Letters, business proposals, field reports, and internal communications with a professional tone and corporate format.</p>
+    </div>
+  </div>
+
+  <div class="commitment-bar">
+    <div>
+      <div class="eyebrow">MY COMMITMENT</div>
+      <div class="quote">"I deliver every task with attention to detail and on time — because your business deserves real results."</div>
+    </div>
+    <div class="commitment-nums">
+      <div>
+        <div class="num">4</div>
+        <div class="lab">SERVICES</div>
+      </div>
+      <div>
+        <div class="num">9+</div>
+        <div class="lab">TOOLS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools-label">TOOLS I USE</div>
+  <div class="tools-row">
+    <span class="tool-pill">Microsoft Excel</span>
+    <span class="tool-pill">Microsoft Word</span>
+    <span class="tool-pill">Google Sheets</span>
+    <span class="tool-pill">Canva</span>
+    <span class="tool-pill">Gmail / Outlook</span>
+    <span class="tool-pill">WhatsApp Business</span>
+    <span class="tool-pill">Zoom / Meet</span>
+    <span class="tool-pill">Instagram</span>
+    <span class="tool-pill">Trello</span>
+  </div>
+</section>
+
+<!-- ───────── PROJECTS ───────── -->
+<section class="section-cream" id="projects">
+  <div class="eyebrow">FEATURED PROJECTS</div>
+  <h2 class="section-title">Proven results<br>on every project.</h2>
+
+  <div class="project-card">
+    <div class="project-num">01</div>
+    <div class="project-body">
+      <h3>Medical Directory — Caracas and La Guaira Area</h3>
+      <p>Structuring and formatting of a directory of specialist physicians by specialty, institution, and territory classification.</p>
+      <div class="project-tags">
+        <span>Excel</span>
+        <span>Database</span>
+        <span>Directory</span>
+      </div>
+    </div>
+    <div class="project-metric">
+      <div class="m-num">+200</div>
+      <div class="m-lab">records organized</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-num">02</div>
+    <div class="project-body">
+      <h3>Medical Visit Reports — Brupharm Laboratory</h3>
+      <p>Monthly preparation of field reports with coverage metrics, events, and target physician follow-up in corporate format.</p>
+      <div class="project-tags">
+        <span>Word</span>
+        <span>Reports</span>
+        <span>Corporate</span>
+      </div>
+    </div>
+    <div class="project-metric">
+      <div class="m-num">+12</div>
+      <div class="m-lab">reports/month</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-num">03</div>
+    <div class="project-body">
+      <h3>Pharmacy Sales Contest Tracker</h3>
+      <p>Excel tool with automatic percentage calculations and prize tiers: Bronze, Silver, and Gold based on set targets.</p>
+      <div class="project-tags">
+        <span>Excel</span>
+        <span>Automation</span>
+        <span>KPIs</span>
+      </div>
+    </div>
+    <div class="project-metric">
+      <div class="m-num">3</div>
+      <div class="m-lab">prize levels</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-num">04</div>
+    <div class="project-body">
+      <h3>Instagram Store Management @albitaskidsstore</h3>
+      <p>Full management of an online store: catalog, customer service, posting, content calendars, and relaunch strategy.</p>
+      <div class="project-tags">
+        <span>Instagram</span>
+        <span>Community Mgr</span>
+        <span>Digital Sales</span>
+      </div>
+    </div>
+    <div class="project-metric">
+      <div class="m-num">100%</div>
+      <div class="m-lab">remote management</div>
+    </div>
+  </div>
+
+  <div class="methodology-bar">
+    <div>
+      <div class="eyebrow">WORK METHODOLOGY</div>
+      <div class="flow">I receive instructions → I organize and execute → I deliver ready results → Follow-up included</div>
+    </div>
+    <div>
+      <div class="big-num">4+</div>
+      <div class="big-lab">PROJECTS COMPLETED</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── EXPERIENCE & CONTACT ───────── -->
+<section class="section-dark" id="experience">
+  <div class="exp-grid">
+    <div>
+      <div class="eyebrow">PROFESSIONAL EXPERIENCE</div>
+      <h2 class="section-title">More than 20 years<br>of experience.</h2>
+
+      <div class="timeline-item">
+        <h3>Medical Sales Representative</h3>
+        <div class="org">Brupharm Laboratory</div>
+        <div class="when">2022 – Present · Caracas, Venezuela</div>
+        <p>Route management, corporate reporting, coordination of medical events, institutional follow-up, and sales reports.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>B2B & B2C Sales · Customer Service</h3>
+        <div class="org">Various companies</div>
+        <div class="when">+17 years of accumulated experience</div>
+        <p>Administrative support, account management, logistics coordination, and customer communication across multiple sectors.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Digital Entrepreneur</h3>
+        <div class="org">@albitaskidsstore · Instagram</div>
+        <div class="when">2023 – Present</div>
+        <p>Online children's clothing store: catalog, content, customer service, and digital sales.</p>
+      </div>
+
+      <div class="lang-cards">
+        <div class="lang-card">
+          <span class="flag">🇪🇸</span>
+          <div>
+            <div class="lang-name">Spanish</div>
+            <div class="lang-level">Native</div>
+          </div>
+        </div>
+        <div class="lang-card">
+          <span class="flag">🇺🇸</span>
+          <div>
+            <div class="lang-name">English</div>
+            <div class="lang-level">Intermediate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">CONTACT</div>
+      <h2 class="section-title">Let's talk and<br>work together!</h2>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="clabel">LOCATION</div>
+          <div class="cval">Caracas, Venezuela (UTC-4)</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="clabel">PLATFORMS</div>
+          <div class="cval">LinkedIn · Workana · Indeed</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="clabel">AVAILABILITY</div>
+          <div class="cval">Remote projects, Spanish and English</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⚡</div>
+        <div>
+          <div class="clabel">RESPONSE</div>
+          <div class="cval">Fast · From day one</div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>Ready to get started?</h3>
+        <p>Available for short, medium, and long-term projects.</p>
+        <div class="cta-buttons">
+          <a href="#">LinkedIn</a>
+          <a href="#">Workana</a>
+          <a href="#">Indeed</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-stats">
+    <div class="bottom-stat">
+      <div class="num">+20</div>
+      <div class="lab">YEARS EXP.</div>
+    </div>
+    <div class="bottom-stat">
+      <div class="num">4+</div>
+      <div class="lab">PROJECTS</div>
+    </div>
+    <div class="bottom-stat">
+      <div class="num">100%</div>
+      <div class="lab">REMOTE</div>
+    </div>
+    <div class="bottom-stat quote-stat">
+      "Organization, follow-through, and results from day one."
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2024–2025 Alba Goldcheid · Virtual Assistant & Administrative Support · Caracas, Venezuela</div>
+  <div><a href="#">LinkedIn</a> · <a href="#">Workana</a> · <a href="#">Indeed</a></div>
+</footer>
+
+</body>
+</html>
